@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Vanessa — Consultora de Beleza 💋</title>
+<meta name="description" content="Atendimento humano e atencioso em beleza e bem-estar com Vanessa — indica produtos confiáveis.">
+<style>
+  :root{
+    --accent:#e60073;
+    --bg1:#fff0f6;
+    --bg2:#fff;
+    --muted:#666;
+    --card:#ffffff;
+    --maxw:980px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    color:#212121;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    min-height:100vh;
+  }
+
+  /* Card */
+  .card{
+    width:100%;
+    max-width:var(--maxw);
+    background:linear-gradient(180deg, #fff, #fffdfc);
+    border-radius:16px;
+    box-shadow: 0 18px 48px rgba(0,0,0,0.08);
+    overflow:hidden;
+    display:grid;
+    grid-template-columns: 320px 1fr;
+    gap:20px;
+  }
+
+  /* LEFT - profile + recommendations */
+  .left{
+    padding:22px;
+    background: linear-gradient(180deg, rgba(230,0,115,0.03), rgba(255,51,133,0.01));
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .profile{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .avatar{
+    width:82px;height:82px;border-radius:18px;
+    overflow:hidden;flex-shrink:0;
+    box-shadow:0 8px 20px rgba(230,0,115,0.12);
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+  .who h2{margin:0;font-size:18px;color:var(--accent)}
+  .who p{margin:0;font-size:13px;color:var(--muted)}
+
+  .bio{font-size:14px;color:#333}
+  .suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{padding:8px 10px;border-radius:999px;background:#fff;border:1px solid #fde7f1;cursor:pointer;font-weight:600;color:var(--accent);font-size:13px}
+
+  .links-list a{display:block;color:var(--accent);text-decoration:none;margin:8px 0;font-weight:600}
+  .links-list small{color:var(--muted);display:block;font-weight:400}
+
+  /* RIGHT - chat area */
+  .right{
+    display:flex;
+    flex-direction:column;
+    padding:18px;
+  }
+  .header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;margin-bottom:8px;
+  }
+  .header .title{display:flex;flex-direction:column}
+  .header h3{margin:0;color:var(--accent)}
+  .header p{margin:0;color:var(--muted);font-size:13px}
+
+  .chat{
+    background:linear-gradient(180deg,#fff,#fff);
+    border-radius:12px;
+    padding:16px;
+    height:56vh;
+    min-height:380px;
+    overflow:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .bubble{max-width:78%;padding:12px 14px;border-radius:14px;line-height:1.4}
+  .from-me{align-self:flex-end;background:linear-gradient(90deg,#f3f3f3,#fff);border:1px solid #ececec}
+  .from-van{align-self:flex-start;background:linear-gradient(90deg,#fff,#fffefc);border:1px solid #f1dce6;box-shadow:0 8px 22px rgba(230,0,115,0.04)}
+
+  .bubble small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+  .bubble .links{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+  .bubble .links a{background:#fff;border:1px solid #f6dbe7;padding:8px 10px;border-radius:10px;color:var(--accent);text-decoration:none;font-weight:600}
+
+  .composer{
+    display:flex;gap:10px;align-items:center;padding-top:12px;border-top:1px dashed #f5e6ef;margin-top:10px
+  }
+  .composer input{flex:1;padding:12px;border-radius:10px;border:1px solid #efe0e8;font-size:15px}
+  .composer button{background:var(--accent);color:white;border:none;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+  .composer .mute{background:#fff;color:var(--accent);border:1px solid #f0dbe6;padding:10px;border-radius:10px;cursor:pointer}
+
+  /* WhatsApp button fixed */
+  .wa-btn{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    background:linear-gradient(135deg,#25D366,#128C7E);
+    color:white;
+    padding:12px 16px;
+    border-radius:999px;
+    box-shadow:0 12px 30px rgba(37,211,102,0.18);
+    display:flex;
+    gap:10px;
+    align-items:center;
+    text-decoration:none;
+    font-weight:700;
+  }
+  .wa-btn img{width:20px;height:20px;display:block}
+
+  /* responsive */
+  @media (max-width:920px){
+    .card{grid-template-columns: 1fr; padding-bottom:70px}
+    .left{order:2}
+    .right{order:1}
+    .chat{height:55vh}
+  }
+</style>
+</head>
+<body>
+
+<div class="card" role="application" aria-label="Vanessa — Consultora de Beleza">
+  <!-- LEFT -->
+  <div class="left">
+    <div class="profile">
+      <div class="avatar" aria-hidden="true">
+        <!-- inline SVG avatar (generic friendly woman). Replace src if you want custom image -->
+        <img src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'>
+            <defs><linearGradient id='g' x1='0' x2='1'><stop offset='0' stop-color='%23ff9ac9'/><stop offset='1' stop-color='%23e60073'/></linearGradient></defs>
+            <rect width='300' height='300' rx='36' fill='url(%23g)'/>
+            <g transform='translate(40,40)'>
+              <circle cx='110' cy='70' r='40' fill='%23fff'/>
+              <ellipse cx='110' cy='118' rx='70' ry='60' fill='%23fff'/>
+              <circle cx='95' cy='62' r='6' fill='%23e8a3c7'/>
+              <circle cx='125' cy='62' r='6' fill='%23e8a3c7'/>
+              <path d='M85 86 q25 18 50 0' stroke='%23e8a3c7' stroke-width='4' fill='none' stroke-linecap='round'/>
+            </g>
+          </svg>" alt="Avatar Vanessa">
+      </div>
+      <div class="who">
+        <h2>Vanessa</h2>
+        <p>Consultora de Beleza — Atendimento humano e atencioso</p>
+      </div>
+    </div>
+
+    <p class="bio">Oi! Eu ajudo você com cuidados de pele, cabelo e bem-estar — e indico produtos testados que combinam com seu objetivo. Pergunte à Vanessa sobre sua rotina.</p>
+
+    <div>
+      <strong style="color:var(--accent)">Sugestões rápidas</strong>
+      <div class="suggestions" id="quick">
+        <div class="chip" data-q="Quero cuidar melhor da minha pele">Pele</div>
+        <div class="chip" data-q="Meu cabelo está caindo, o que posso fazer?">Cabelo</div>
+        <div class="chip" data-q="Preciso perder peso com saúde">Emagrecimento</div>
+        <div class="chip" data-q="Rotina de skincare para pele oleosa">Skincare</div>
+      </div>
+    </div>
+
+    <div style="margin-top:12px">
+      <strong style="color:var(--accent)">Indicações da Vanessa</strong>
+      <div class="links-list" style="margin-top:8px">
+        <a class="aff-link" data-name="kitFacial" href="https://s.shopee.com.br/7V7n07Mc8H" target="_blank" rel="noopener">🧴 Kit facial — Shopee</a>
+        <small>Prático para rotina diária</small>
+        <a class="aff-link" data-name="suplemento" href="https://s.shopee.com.br/3VbeEtlsVK" target="_blank" rel="noopener">💊 Suplemento natural — Shopee</a>
+        <small>Auxilia no bem-estar</small>
+        <a class="aff-link" data-name="oleoCapilar" href="https://s.shopee.com.br/8043bLv25V" target="_blank" rel="noopener">💆‍♀️ Óleo capilar — Shopee</a>
+        <small>Nutrição e brilho</small>
+        <a class="aff-link" data-name="cursoSkincare" href="https://go.hotmart.com/X37665216N" target="_blank" rel="noopener">🎓 Curso Skincare — Hotmart</a>
+        <small>Dicas profissionais</small>
+        <a class="aff-link" data-name="programaEmagrecimento" href="https://go.hotmart.com/A102423761V" target="_blank" rel="noopener">🩱 Programa de Emagrecimento — Hotmart</a>
+        <small>Plano estruturado</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="header">
+      <div class="title">
+        <h3>Converse com a Vanessa</h3>
+        <p>Atendimento humano — respondo com carinho e sugestões de produtos</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="btnMute" class="composer mute" title="Ativar/ desativar voz">🔊 Ler</button>
+      </div>
+    </div>
+
+    <div class="chat" id="chat" aria-live="polite" role="log">
+      <!-- initial -->
+      <div class="bubble from-van" aria-hidden="false">
+        <small>Vanessa</small>
+        Oi! 😊 Eu sou a Vanessa — que bom ter você aqui! Me conta: qual área você quer cuidar hoje (pele, cabelo ou corpo)?
+      </div>
+    </div>
+
+    <div class="composer" style="margin-top:12px">
+      <input id="input" placeholder="Escreva aqui (ex: como hidratar meu cabelo?)" aria-label="Mensagem para Vanessa">
+      <button id="send">Enviar</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp quick contact (uses example number +55 31 99224-9639) -->
+<a class="wa-btn" id="waBtn" href="https://wa.me/5531992249639?text=Olá%20Vanessa!%20Gostaria%20de%20uma%20consulta%20sobre%20beleza" target="_blank" rel="noopener" aria-label="Contatar via WhatsApp">
+  <img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M20.5 3.5A11 11 0 0 0 3.5 20.5L2 22l1.6-4.6A11 11 0 0 0 20.5 3.5zM17.7 15.3c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.1-.7.1s-.8 1.1-1 1.3c-.2.2-.4.2-.8.1-.4-.1-1.7-.6-3.1-2-1.2-1.2-2-2.8-2.2-3.3-.2-.5 0-.7.1-.9.1-.2.3-.4.4-.6.1-.1.2-.3.3-.4.1-.1.1-.2.2-.3.1-.1.1-.2.2-.3.1-.1.1-.1.2-.2.1 0 .2 0 .3 0 .1 0 .5.1.8.4.4.3 1.1 1 1.2 1.1.1.2.1.3 0 .5-.1.1-.2.3-.3.4-.1.1-.1.3 0 .5.1.2.7 1.1 1.5 1.9 1 .9 1.9 1.3 2.1 1.4.2.1.3.1.5 0 .2-.1.8-.3 1.9-.9.5-.3.9-.5 1-.6.1-.1.2-.1.2-.2.1-.1.1-.2.1-.3 0-.1 0-.2 0-.3 0-.1 0-.2-.1-.3l-.1-.1z'/%3E%3C/svg%3E" alt="WhatsApp">
+  Falar com Vanessa
+</a>
+
+<script>
+/* =========================
+   Affiliate links (already embedded)
+   ========================= */
+const LINKS = {
+  kitFacial: "https://s.shopee.com.br/7V7n07Mc8H",
+  suplemento: "https://s.shopee.com.br/3VbeEtlsVK",
+  oleoCapilar: "https://s.shopee.com.br/8043bLv25V",
+  cursoSkincare: "https://go.hotmart.com/X37665216N",
+  programaEmagrecimento: "https://go.hotmart.com/A102423761V"
+};
+
+/* chat helpers */
+const chat = document.getElementById('chat');
+const input = document.getElementById('input');
+const sendBtn = document.getElementById('send');
+const quick = document.getElementById('quick');
+const btnMute = document.getElementById('btnMute');
+let voiceOn = true;
+
+/* safe add message */
+function addBubble({who='van', html=''}) {
+  const el = document.createElement('div');
+  el.className = 'bubble ' + (who==='me' ? 'from-me' : 'from-van');
+  el.innerHTML = (who==='me' ? `<small>Você</small>` : `<small>Vanessa</small>`) + html;
+  chat.appendChild(el);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+/* speak if allowed */
+function speak(text) {
+  if(!voiceOn || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'pt-BR';
+  u.pitch = 1;
+  u.rate = 1;
+  // try pick a pt-BR female voice
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => /pt[- ]?br|portuguese/i.test(v.lang) && /female|Google|Maria|Vitoria|Helena|Isabela|Lucia/i.test(v.name))
+                  || voices.find(v => /pt[- ]?br|portuguese/i.test(v.lang)) || voices[0];
+  if(preferred) u.voice = preferred;
+  window.speechSynthesis.speak(u);
+}
+
+/* generate human-like reply (rule-based) */
+function vanessaReply(text) {
+  const t = text.toLowerCase();
+  if(t.includes('pele') || t.includes('skincare') || t.includes('acne') || t.includes('hidratar')) {
+    return {
+      html: `✨ Cuidar da pele é essencial. Limpeza, hidratação e protetor solar todo dia. <div class="links">
+        <a class="generated-link" data-name="kitFacial" href="${LINKS.kitFacial}" target="_blank">Kit facial — Shopee</a>
+        <a class="generated-link" data-name="cursoSkincare" href="${LINKS.cursoSkincare}" target="_blank">Curso Skincare — Hotmart</a>
+      </div>`,
+      tts: 'Cuidar da pele é essencial. Limpe, hidrate e use protetor solar diariamente. Tenho um kit e um curso que recomendo.'
+    };
+  }
+  if(t.includes('cabelo') || t.includes('queda') || t.includes('cabelos')) {
+    return {
+      html: `💆‍♀️ Cabelo com brilho e força precisa de nutrição: produtos com biotina e óleos nutritivos. <div class="links">
+        <a class="generated-link" data-name="oleoCapilar" href="${LINKS.oleoCapilar}" target="_blank">Óleo capilar — Shopee</a>
+      </div>`,
+      tts: 'Para cabelos mais fortes, use produtos nutritivos com biotina e um óleo capilar que recomendo.'
+    };
+  }
+  if(t.includes('emagrec') || t.includes('peso') || t.includes('perder peso')) {
+    return {
+      html: `💪 Emagrecimento saudável = alimentação + atividade física. Complementos podem ajudar: <div class="links">
+        <a class="generated-link" data-name="suplemento" href="${LINKS.suplemento}" target="_blank">Suplemento natural — Shopee</a>
+        <a class="generated-link" data-name="programaEmagrecimento" href="${LINKS.programaEmagrecimento}" target="_blank">Programa de emagrecimento — Hotmart</a>
+      </div>`,
+      tts: 'Para emagrecer com saúde, mantenha alimentação equilibrada e exercícios. Tenho um suplemento e um programa que podem ajudar.'
+    };
+  }
+  // fallback
+  return {
+    html: `🌸 Posso ajudar com cuidados de pele, cabelo e bem-estar. Me conta qual é seu objetivo ou clique em uma sugestão.`,
+    tts: 'Posso ajudar com pele, cabelo e bem-estar. Me conte qual é seu objetivo.'
+  };
+}
+
+/* send flow */
+function sendMessage() {
+  const txt = (input.value || '').trim();
+  if(!txt) return;
+  addBubble({who:'me', html: `<div>${escapeHtml(txt)}</div>`});
+  input.value = '';
+  // simulated typing
+  setTimeout(()=> {
+    const res = vanessaReply(txt);
+    addBubble({who:'van', html: `<div>${res.html}</div>`});
+    speak(res.tts || '');
+    // tracking hooks (optional) can be placed here
+  }, 550 + Math.random()*350);
+}
+
+/* quick chips */
+quick.addEventListener('click', (e)=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  input.value = chip.dataset.q;
+  input.focus();
+  sendMessage();
+});
+
+/* send events */
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', (e)=> { if(e.key === 'Enter') sendMessage(); });
+
+/* mute toggle */
+btnMute.addEventListener('click', ()=>{
+  voiceOn = !voiceOn;
+  btnMute.textContent = voiceOn ? '🔊 Ler' : '🔇 Silenciar';
+});
+
+/* small helper to escape user content */
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+/* affiliate click tracking (simple): sends events to console and triggers dataLayer if present */
+document.addEventListener('click', (e)=>{
+  const a = e.target.closest('a');
+  if(!a) return;
+  if(a.classList.contains('aff-link') || a.classList.contains('generated-link')) {
+    const name = a.dataset.name || a.getAttribute('data-name') || a.textContent || 'affiliate';
+    console.log('Affiliate click:', name);
+    // GA example: if gtag present
+    if(typeof gtag === 'function') gtag('event','affiliate_click',{event_category:'affiliate',event_label:name});
+    // fbq example
+    if(typeof fbq === 'function') fbq('track','AffiliateClick',{name});
+  }
+});
+
+/* initial focus */
+window.addEventListener('load', ()=> { input.focus(); });
+
+</script>
+</body>
+</html>
